@@ -3,7 +3,7 @@ pipeline {
   stages {
     stage('Test') {
       steps {
-        echo 'Jenkins a bien recupere le repo, modif test'
+        echo 'Jenkins a bien recupere le repo'
       }
     }
   }
