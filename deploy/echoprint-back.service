@@ -1,0 +1,13 @@
+# À copier sur back-stagging : /etc/systemd/system/echoprint-back.service
+[Unit]
+Description=EchoPrint backend
+After=network.target
+
+[Service]
+User=echoprintback
+EnvironmentFile=-/etc/echoprint/back.env
+ExecStart=/usr/bin/java -jar /opt/echoprint/echoprint-back.jar
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

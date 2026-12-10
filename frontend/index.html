@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>EchoPrint</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+    th { background: #e8f5e9; }
+  </style>
+</head>
+<body>
+  <h1>EchoPrint – Parc informatique</h1>
+  <p id="statut">Chargement des données depuis la BDD…</p>
+  <table id="table" hidden>
+    <thead><tr><th>Nom</th><th>Type</th><th>Site</th><th>Puissance (W)</th><th>Critique</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    fetch('/api/machines')
+      .then(r => r.json())
+      .then(machines => {
+        const tbody = document.querySelector('#table tbody');
+        machines.forEach(m => {
+          const tr = document.createElement('tr');
+          [m.nom, m.type, m.site, m.puissance_w, m.critique ? 'Oui' : 'Non'].forEach(v => {
+            const td = document.createElement('td');
+            td.textContent = v;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        document.getElementById('statut').textContent = machines.length + ' machines trouvées dans PostgreSQL';
+        document.getElementById('table').hidden = false;
+      })
+      .catch(() => document.getElementById('statut').textContent = 'Erreur : le back ne répond pas');
+  </script>
+</body>
+</html>
