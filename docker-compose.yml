@@ -1,0 +1,17 @@
+# BDD PostgreSQL locale pour le dev (la BDD de staging reste sur la VM).
+# Lancer : docker compose up -d   |   Arrêter : docker compose down
+services:
+  postgres:
+    image: postgres:16
+    container_name: echoprint-db
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      # init.sql crée l'utilisateur echoprint, la base echoprint et la table machine (exécuté au 1er démarrage)
+      - ./deploy/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - echoprint-data:/var/lib/postgresql/data
+
+volumes:
+  echoprint-data:
