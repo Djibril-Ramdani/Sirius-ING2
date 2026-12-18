@@ -24,7 +24,7 @@
         const tbody = document.querySelector('#table tbody');
         machines.forEach(m => {
           const tr = document.createElement('tr');
-          [m.nom, m.type, m.site, m.puissance_w, m.critique ? 'Oui' : 'Non'].forEach(v => {
+          [m.nom, m.type, m.site, m.puissanceW, m.critique ? 'Oui' : 'Non'].forEach(v => {
             const td = document.createElement('td');
             td.textContent = v;
             tr.appendChild(td);

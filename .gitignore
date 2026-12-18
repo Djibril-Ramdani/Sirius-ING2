@@ -1,5 +1,5 @@
 # Build Maven
-backend/target/
+apps/api/target/
 
 # IntelliJ
 .idea/

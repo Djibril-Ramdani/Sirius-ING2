@@ -15,11 +15,21 @@ Les entreprises ne savent pas précisément combien consomme et émet leur parc 
 Le détail sera enrichi au fil des releases.
 
 ## Stack
-- **Back** : Java 17 / Spring Boot (`backend/`)
-- **Front** : HTML / JavaScript servi par nginx (`frontend/`)
+- **Back** : Java 17 / Spring Boot (`apps/api/`)
+- **Front** : HTML / JavaScript servi par nginx (`apps/web/`)
 - **BDD** : PostgreSQL
 - **CI/CD** : Jenkins (`Jenkinsfile`)
 - **Infra** : 6 VM Ubuntu sur VMware vSphere → voir [docs/infrastructure.md](docs/infrastructure.md)
+
+## Organisation du dépôt
+```
+apps/api/   backend Spring Boot, rangé par fonctionnalité puis par couche :
+            fr/echoprint/<fonctionnalité>/{controller,service,repository,model}
+            ex. machine/ (liste du parc), common/ (health check)
+apps/web/   frontend
+deploy/     fichiers d'installation des VM (systemd, nginx, SQL)
+docs/       documentation (infrastructure, setup)
+```
 
 ## Proto R0
 Front → back → BDD : la page `index.html` appelle `/api/machines`, le back lit la table `machine` dans PostgreSQL et le front l'affiche.
@@ -32,7 +42,7 @@ Prérequis : Java 17 et Docker. Maven n'est pas nécessaire (Maven Wrapper fourn
 docker compose up -d --wait
 
 # 2. Backend
-cd backend
+cd apps/api
 DB_URL=jdbc:postgresql://localhost:5432/echoprint ./mvnw spring-boot:run
 ```
 
@@ -40,7 +50,7 @@ Sous Windows (PowerShell) : `$env:DB_URL="jdbc:postgresql://localhost:5432/echop
 
 - Port 5432 déjà pris : changer `POSTGRES_PORT` dans `.env` et le port de `DB_URL`.
 - Base incomplète ou `init.sql` modifié : `docker compose down -v` puis relancer (efface les données locales).
-- Compiler seulement : `./mvnw clean package -DskipTests` (jar dans `backend/target/`).
+- Compiler seulement : `./mvnw clean package -DskipTests` (jar dans `apps/api/target/`).
 
 ## Équipe
 Volvo Tchokogoue Deutchoua · Meissa Chaoui · Djibril Ramdani
