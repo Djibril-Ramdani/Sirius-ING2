@@ -1,0 +1,6 @@
+{
+  "name": "sirius-dev",
+  "version": "0.1.0",
+  "description": "Les sous-agents du projet EchoPrint : de la user story à la pull request.",
+  "author": { "name": "Équipe EchoPrint" }
+}
