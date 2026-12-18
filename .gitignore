@@ -1,0 +1,9 @@
+# Build Maven
+backend/target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Secrets locaux
+.env
