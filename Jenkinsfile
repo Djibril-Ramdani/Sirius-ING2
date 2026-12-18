@@ -16,7 +16,7 @@ pipeline {
 
         stage('Build back') {
             steps {
-                dir('backend') {
+                dir('apps/api') {
                     sh 'mvn -B clean package -DskipTests'
                 }
             }
@@ -24,14 +24,14 @@ pipeline {
 
         stage('Deploy staging - back') {
             steps {
-                sh "scp ${SSH_OPTS} backend/target/echoprint-back.jar ${BACK_HOST}:/opt/echoprint/echoprint-back.jar"
+                sh "scp ${SSH_OPTS} apps/api/target/echoprint-back.jar ${BACK_HOST}:/opt/echoprint/echoprint-back.jar"
                 sh "ssh ${SSH_OPTS} ${BACK_HOST} 'sudo systemctl restart echoprint-back'"
             }
         }
 
         stage('Deploy staging - front') {
             steps {
-                sh "scp ${SSH_OPTS} frontend/index.html ${RP_HOST}:/var/www/echoprint/index.html"
+                sh "scp ${SSH_OPTS} apps/web/index.html ${RP_HOST}:/var/www/echoprint/index.html"
             }
         }
 
