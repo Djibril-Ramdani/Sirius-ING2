@@ -1,13 +1,16 @@
 # BDD PostgreSQL locale pour le dev (la BDD de staging reste sur la VM).
+# 1re fois : copier .env.example en .env et y choisir un mot de passe
 # Lancer : docker compose up -d   |   Arrêter : docker compose down
 services:
   postgres:
     image: postgres:16
     container_name: echoprint-db
     environment:
-      POSTGRES_PASSWORD: postgres
+      # Mot de passe superuser lu dans .env (non versionné)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env (voir .env.example)}
     ports:
-      - "5432:5432"
+      # Exposé uniquement sur la machine locale, pas sur le réseau
+      - "127.0.0.1:5432:5432"
     volumes:
       # init.sql crée l'utilisateur echoprint, la base echoprint et la table machine (exécuté au 1er démarrage)
       - ./deploy/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
